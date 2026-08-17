@@ -174,6 +174,10 @@ linctl issue create --title "Bug fix" --team ENG --estimate 3
 linctl issue create --title "Bug fix" --team ENG --labels bug,urgent
 linctl issue create --title "Bug fix" --team ENG --delegate agent-runner
 
+# Switch to the git branch for an issue, creating it if needed
+linctl issue checkout LIN-123
+linctl issue checkout LIN-123 --base main
+
 # Assign issue to yourself
 linctl issue assign LIN-123
 
@@ -230,6 +234,22 @@ linctl issue relation add LIN-123 --duplicate LIN-456
 linctl issue relation add LIN-123 --similar LIN-456
 linctl issue relation remove RELATION-ID        # Use ID from relation list
 ```
+
+#### issue checkout
+
+`linctl issue checkout` puts you on the git branch for an issue, in the spirit of
+`gh issue develop --checkout`. The branch name comes from Linear, so it is the same
+one the web app's "Copy git branch name" gives you, and Linear's git integration
+links it back to the issue.
+
+It picks the least surprising action:
+
+- Branch exists locally: switch to it.
+- Branch only exists on `origin`: create a local branch tracking it.
+- Neither: create it from the current HEAD, or from `--base`.
+
+It only touches git. It does not change the issue's state or assignee, since
+Linear's git integration already does that when you push.
 
 ### 3. Project Management
 ```bash

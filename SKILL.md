@@ -100,6 +100,10 @@ linctl issue get LIN-123 --json
 # Delegate issue to an agent/user
 linctl issue update LIN-123 --delegate "<displayName|email|name>"
 
+# Get onto the issue's git branch (creates it if missing; git only, no Linear writes)
+linctl issue checkout LIN-123
+linctl issue checkout LIN-123 --base main
+
 # Set labels by name/ID, or clear
 linctl issue update LIN-123 --labels bug,urgent
 linctl issue update LIN-123 --clear-labels

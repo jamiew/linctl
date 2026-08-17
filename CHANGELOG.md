@@ -9,6 +9,12 @@ tags, PR merge commits, and tag-to-tag commit history.
 
 ### Added
 
+- `linctl issue checkout ISSUE-ID` switches to the git branch Linear generated for
+  an issue, in the spirit of `gh issue develop --checkout`. It switches to an
+  existing local branch, tracks one that only exists on `origin`, or creates the
+  branch from the current HEAD or from `--base`. It touches git only, and makes no
+  changes in Linear.
+
 - Linear web app URLs are now accepted anywhere `linctl` takes an issue, project,
   team or comment reference, including flags such as `--team`, `--project` and
   `--parent`. Issue, project, document, initiative and team URLs are parsed locally;
